@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: [
     "NorthstarBank",
     "Northstar Banking",
-    "online banking demo",
+    "online banking platform",
     "banking application",
     "digital banking project",
     "account management",

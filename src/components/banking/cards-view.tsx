@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -28,7 +29,7 @@ const cardTranslations = {
     primary: "Primary",
     virtual: "Virtual",
     cardDetails: "Card details",
-    autoHide: "Sensitive demo details hide automatically after 20 seconds.",
+    autoHide: "Sensitive details hide automatically after 20 seconds.",
     hide: "Hide",
     show: "Show",
     copied: "Copied",
@@ -43,9 +44,9 @@ const cardTranslations = {
     protectedTitle: "Your card details are protected",
     protectedDescription:
       "Only limited card information is displayed here. Full payment card numbers are not stored or exposed.",
-    copyValue: "Demo card ending",
+    copyValue: "Card ending",
     copyFailed: "Unable to copy card information.",
-    controlsUnavailable: "This demo control is not available yet.",
+    controlsUnavailable: "This account control is not available yet.",
   },
   fr: {
     yourCards: "Vos cartes",
@@ -55,7 +56,7 @@ const cardTranslations = {
     primary: "Principale",
     virtual: "Virtuelle",
     cardDetails: "Détails de la carte",
-    autoHide: "Les informations sensibles de démonstration sont masquées après 20 secondes.",
+    autoHide: "Les informations sensibles sont masquées automatiquement après 20 secondes.",
     hide: "Masquer",
     show: "Afficher",
     copied: "Copié",
@@ -70,9 +71,9 @@ const cardTranslations = {
     protectedTitle: "Les informations de votre carte sont protégées",
     protectedDescription:
       "Seules des informations limitées sont affichées ici. Les numéros complets des cartes ne sont ni stockés ni exposés.",
-    copyValue: "Carte de démonstration se terminant par",
+    copyValue: "Carte se terminant par",
     copyFailed: "Impossible de copier les informations de la carte.",
-    controlsUnavailable: "Cette fonction de démonstration n'est pas encore disponible.",
+    controlsUnavailable: "Cette fonctionnalité est actuellement indisponible.",
   },
   es: {
     yourCards: "Tus tarjetas",
@@ -82,7 +83,7 @@ const cardTranslations = {
     primary: "Principal",
     virtual: "Virtual",
     cardDetails: "Detalles de la tarjeta",
-    autoHide: "Los datos sensibles de demostración se ocultan automáticamente después de 20 segundos.",
+    autoHide: "Los datos sensibles se ocultan automáticamente después de 20 segundos.",
     hide: "Ocultar",
     show: "Mostrar",
     copied: "Copiado",
@@ -97,9 +98,9 @@ const cardTranslations = {
     protectedTitle: "Los datos de tu tarjeta están protegidos",
     protectedDescription:
       "Aquí solo se muestra información limitada de la tarjeta. Los números completos no se almacenan ni se muestran.",
-    copyValue: "Tarjeta de demostración terminada en",
+    copyValue: "Tarjeta terminada en",
     copyFailed: "No se pudo copiar la información de la tarjeta.",
-    controlsUnavailable: "Esta función de demostración aún no está disponible.",
+    controlsUnavailable: "Esta función no está disponible actualmente.",
   },
   de: {
     yourCards: "Ihre Karten",
@@ -109,7 +110,7 @@ const cardTranslations = {
     primary: "Hauptkarte",
     virtual: "Virtuell",
     cardDetails: "Kartendetails",
-    autoHide: "Vertrauliche Demodaten werden nach 20 Sekunden automatisch ausgeblendet.",
+    autoHide: "Vertrauliche Daten werden nach 20 Sekunden automatisch ausgeblendet.",
     hide: "Verbergen",
     show: "Anzeigen",
     copied: "Kopiert",
@@ -124,9 +125,9 @@ const cardTranslations = {
     protectedTitle: "Ihre Kartendaten sind geschützt",
     protectedDescription:
       "Hier werden nur eingeschränkte Karteninformationen angezeigt. Vollständige Kartennummern werden weder gespeichert noch offengelegt.",
-    copyValue: "Demokarte mit Endziffern",
+    copyValue: "Karte mit Endziffern",
     copyFailed: "Karteninformationen konnten nicht kopiert werden.",
-    controlsUnavailable: "Diese Demofunktion ist noch nicht verfügbar.",
+    controlsUnavailable: "Diese Funktion ist derzeit nicht verfügbar.",
   },
   pt: {
     yourCards: "Os seus cartões",
@@ -136,7 +137,7 @@ const cardTranslations = {
     primary: "Principal",
     virtual: "Virtual",
     cardDetails: "Detalhes do cartão",
-    autoHide: "Os dados sensíveis de demonstração são ocultados automaticamente após 20 segundos.",
+    autoHide: "Os dados sensíveis são ocultados automaticamente após 20 segundos.",
     hide: "Ocultar",
     show: "Mostrar",
     copied: "Copiado",
@@ -151,9 +152,9 @@ const cardTranslations = {
     protectedTitle: "Os dados do seu cartão estão protegidos",
     protectedDescription:
       "Apenas são apresentadas informações limitadas do cartão. Os números completos dos cartões não são armazenados nem expostos.",
-    copyValue: "Cartão de demonstração terminado em",
+    copyValue: "Cartão terminado em",
     copyFailed: "Não foi possível copiar as informações do cartão.",
-    controlsUnavailable: "Esta funcionalidade de demonstração ainda não está disponível.",
+    controlsUnavailable: "Esta funcionalidade está atualmente indisponível.",
   },
 } satisfies Record<Language, Record<string, string>>;
 
