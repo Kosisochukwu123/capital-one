@@ -340,20 +340,16 @@ model ActivityLog {
 model AuditLog {
   id String @id @default(cuid())
 
-  adminId String
-  admin   User   @relation("AdminAuditLogs", fields: [adminId], references: [id])
+  adminId String?
+  admin   User?   @relation("AdminAuditLogs", fields: [adminId], references: [id], onDelete: SetNull)
 
-  action String
-
-  targetType String
-  targetId   String?
-
+  action      String
+  targetType  String
+  targetId    String?
   description String?
-
-  beforeData Json?
-  afterData  Json?
-
-  createdAt DateTime @default(now())
+  beforeData  Json?
+  afterData   Json?
+  createdAt   DateTime @default(now())
 
   @@index([adminId])
 }
