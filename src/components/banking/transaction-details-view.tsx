@@ -96,7 +96,7 @@ const detailTranslations = {
         btcInformation: "BTC information",
         btcAmount: "BTC amount",
         btcProgress: "BTC progress",
-        btcSimulation: "Simulated BTC information",
+        btcSimulation: "BTC information",
     },
     fr: {
         pageTitle: "Détails de la transaction",
@@ -128,7 +128,7 @@ const detailTranslations = {
         btcInformation: "Informations BTC",
         btcAmount: "Montant BTC",
         btcProgress: "Progression BTC",
-        btcSimulation: "Informations BTC simulées",
+        btcSimulation: "Informations BTC",
     },
     es: {
         pageTitle: "Detalles de la transacción",
@@ -159,7 +159,7 @@ const detailTranslations = {
         btcInformation: "Información de BTC",
         btcAmount: "Cantidad de BTC",
         btcProgress: "Progreso de BTC",
-        btcSimulation: "Información BTC simulada",
+        btcSimulation: "Información BTC",
     },
     de: {
         pageTitle: "Transaktionsdetails",
@@ -191,7 +191,7 @@ const detailTranslations = {
         btcInformation: "BTC-Informationen",
         btcAmount: "BTC-Betrag",
         btcProgress: "BTC-Fortschritt",
-        btcSimulation: "Simulierte BTC-Informationen",
+        btcSimulation: "BTC-Informationen",
     },
     pt: {
         pageTitle: "Detalhes da transação",
@@ -222,7 +222,7 @@ const detailTranslations = {
         btcInformation: "Informações de BTC",
         btcAmount: "Quantidade de BTC",
         btcProgress: "Progresso de BTC",
-        btcSimulation: "Informações de BTC simuladas",
+        btcSimulation: "Informações de BTC",
     },
 } satisfies Record<Language, Record<string, string>>;
 

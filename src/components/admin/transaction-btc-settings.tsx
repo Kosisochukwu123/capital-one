@@ -125,7 +125,7 @@ export function TransactionBtcSettings({
                     </h2>
 
                     <p className="mt-1 text-sm leading-6 text-[#718087]">
-                        Control simulated BTC information displayed to the customer
+                        Control BTC information displayed to the customer
                         for this specific transaction.
                     </p>
                 </div>

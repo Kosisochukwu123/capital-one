@@ -1,3 +1,4 @@
+
 import {
     ArrowLeft,
     ChevronRight,
@@ -9,19 +10,17 @@ import { notFound } from "next/navigation";
 
 import { AccountManagerAssignment } from "@/components/admin/account-manager-assignment";
 import { CreateTransactionForm } from "@/components/admin/create-transaction-form";
+import { DeleteAdminTransactionControl } from "@/components/admin/delete-admin-transaction-control";
+import { DeleteCustomerControl } from "@/components/admin/delete-customer-control";
+import { CustomerBtcControl } from "@/components/admin/customer-btc-control";
 import { EditAccountDetails } from "@/components/admin/edit-account-details";
 import { EditCustomerProfile } from "@/components/admin/edit-customer-profile";
 import { PinResetControl } from "@/components/admin/pin-reset-control";
 import { UserAccountControls } from "@/components/admin/user-account-controls";
 import { formatCurrency } from "@/lib/utils";
 import { requireCustomerAccess } from "@/server/auth/require-customer-access";
-// import { requireAdmin } from "@/server/auth/require-admin";
 import { getAccountManagers } from "@/server/queries/get-account-managers";
 import { getAdminUserDetails } from "@/server/queries/get-admin-user-details";
-
-import { DeleteCustomerControl } from "@/components/admin/delete-customer-control";
-
-import { CustomerBtcControl } from "@/components/admin/customer-btc-control";
 
 interface AdminUserPageProps {
     params: Promise<{
@@ -74,7 +73,6 @@ export default async function AdminUserPage({
                 </Link>
 
                 {/* Customer heading */}
-
                 <div className="mt-7 flex flex-wrap items-start justify-between gap-5">
                     <div>
                         <p className="text-sm font-semibold text-[#66808a]">
@@ -95,8 +93,7 @@ export default async function AdminUserPage({
                     </div>
                 </div>
 
-                {/* Account manager assignment - Super Admin only */}
-
+                {/* Account manager assignment */}
                 {admin.role === "SUPER_ADMIN" && (
                     <div className="mt-8">
                         <AccountManagerAssignment
@@ -108,7 +105,6 @@ export default async function AdminUserPage({
                 )}
 
                 {/* Personal information + security */}
-
                 <div className="mt-8 grid gap-5 lg:grid-cols-2">
                     <section className="rounded-[24px] bg-white p-6">
                         <div className="flex items-center gap-3">
@@ -122,58 +118,18 @@ export default async function AdminUserPage({
                         </div>
 
                         <div className="mt-6 space-y-4">
-                            <Detail
-                                label="Customer ID"
-                                value={user.customerId ?? "—"}
-                            />
-
-                            <Detail
-                                label="Phone"
-                                value={user.profile?.phone ?? "—"}
-                            />
-
+                            <Detail label="Customer ID" value={user.customerId ?? "—"} />
+                            <Detail label="Phone" value={user.profile?.phone ?? "—"} />
                             <Detail
                                 label="Date of birth"
-                                value={
-                                    user.profile?.dateOfBirth
-                                        ? formatDate(
-                                            user.profile.dateOfBirth
-                                        )
-                                        : "—"
-                                }
+                                value={user.profile?.dateOfBirth ? formatDate(user.profile.dateOfBirth) : "—"}
                             />
-
-                            <Detail
-                                label="Address"
-                                value={user.profile?.address ?? "—"}
-                            />
-
-                            <Detail
-                                label="City"
-                                value={user.profile?.city ?? "—"}
-                            />
-
-                            <Detail
-                                label="State / Province"
-                                value={user.profile?.state ?? "—"}
-                            />
-
-                            <Detail
-                                label="Country"
-                                value={user.profile?.country ?? "—"}
-                            />
-
-                            <Detail
-                                label="Postal code"
-                                value={
-                                    user.profile?.postalCode ?? "—"
-                                }
-                            />
-
-                            <Detail
-                                label="Registered"
-                                value={formatDate(user.createdAt)}
-                            />
+                            <Detail label="Address" value={user.profile?.address ?? "—"} />
+                            <Detail label="City" value={user.profile?.city ?? "—"} />
+                            <Detail label="State / Province" value={user.profile?.state ?? "—"} />
+                            <Detail label="Country" value={user.profile?.country ?? "—"} />
+                            <Detail label="Postal code" value={user.profile?.postalCode ?? "—"} />
+                            <Detail label="Registered" value={formatDate(user.createdAt)} />
 
                             {user.profile && (
                                 <div className="mt-6 border-t border-[#e5ebed] pt-5">
@@ -192,27 +148,14 @@ export default async function AdminUserPage({
                         </h2>
 
                         <div className="mt-6 space-y-4">
-                            <Detail
-                                label="User status"
-                                value={user.status}
-                            />
-
+                            <Detail label="User status" value={user.status} />
                             <Detail
                                 label="Onboarding"
-                                value={
-                                    user.onboardingComplete
-                                        ? "Completed"
-                                        : "Not completed"
-                                }
+                                value={user.onboardingComplete ? "Completed" : "Not completed"}
                             />
-
                             <Detail
                                 label="Transaction PIN"
-                                value={
-                                    user.requiresPinSetup
-                                        ? "Setup required"
-                                        : "Configured"
-                                }
+                                value={user.requiresPinSetup ? "Setup required" : "Configured"}
                             />
                         </div>
 
@@ -226,16 +169,13 @@ export default async function AdminUserPage({
                         <div className="mt-5">
                             <PinResetControl
                                 userId={user.id}
-                                requiresPinSetup={
-                                    user.requiresPinSetup
-                                }
+                                requiresPinSetup={user.requiresPinSetup}
                             />
                         </div>
                     </section>
                 </div>
 
                 {/* Accounts */}
-
                 <section className="mt-5 rounded-[24px] bg-white p-6">
                     <div className="flex items-center gap-3">
                         <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#edf5f7] text-[#003b4d]">
@@ -263,17 +203,11 @@ export default async function AdminUserPage({
                                 <div className="flex items-start justify-between gap-4">
                                     <div>
                                         <p className="font-bold text-[#173743]">
-                                            {account.type ===
-                                                "CHECKING"
-                                                ? "Checking"
-                                                : "Savings"}
+                                            {account.type === "CHECKING" ? "Checking" : "Savings"}
                                         </p>
 
                                         <p className="mt-1 text-sm text-[#718087]">
-                                            ••••{" "}
-                                            {account.accountNumber.slice(
-                                                -4
-                                            )}
+                                            •••• {account.accountNumber.slice(-4)}
                                         </p>
                                     </div>
 
@@ -287,42 +221,19 @@ export default async function AdminUserPage({
                                 </p>
 
                                 <p className="mt-1 text-2xl font-bold text-[#173743]">
-                                    {formatCurrency(
-                                        account.balance
-                                    )}
+                                    {formatCurrency(account.balance)}
                                 </p>
 
                                 <div className="mt-5 space-y-3 border-t border-[#e5ebed] pt-4">
-                                    <Detail
-                                        label="Account number"
-                                        value={
-                                            account.accountNumber
-                                        }
-                                    />
-
-                                    <Detail
-                                        label="Opened"
-                                        value={formatDate(
-                                            account.openedAt
-                                        )}
-                                    />
-
-                                    <Detail
-                                        label="Transfers"
-                                        value={
-                                            account.transferPermission
-                                        }
-                                    />
+                                    <Detail label="Account number" value={account.accountNumber} />
+                                    <Detail label="Opened" value={formatDate(account.openedAt)} />
+                                    <Detail label="Transfers" value={account.transferPermission} />
 
                                     <div className="pt-2">
                                         <EditAccountDetails
                                             userId={user.id}
-                                            accountId={
-                                                account.id
-                                            }
-                                            openedAt={
-                                                account.openedAt
-                                            }
+                                            accountId={account.id}
+                                            openedAt={account.openedAt}
                                         />
                                     </div>
                                 </div>
@@ -332,7 +243,6 @@ export default async function AdminUserPage({
                 </section>
 
                 {/* User and account controls */}
-
                 <div className="mt-5">
                     <UserAccountControls
                         userId={user.id}
@@ -350,7 +260,6 @@ export default async function AdminUserPage({
                 </div>
 
                 {/* Manual account adjustment */}
-
                 <section className="mt-5 rounded-[24px] bg-white p-6">
                     <div>
                         <p className="text-sm font-semibold text-[#66808a]">
@@ -371,21 +280,17 @@ export default async function AdminUserPage({
                     <div className="mt-7">
                         <CreateTransactionForm
                             userId={user.id}
-                            accounts={user.accounts.map(
-                                (account) => ({
-                                    id: account.id,
-                                    type: account.type,
-                                    accountNumber:
-                                        account.accountNumber,
-                                    balance: account.balance,
-                                })
-                            )}
+                            accounts={user.accounts.map((account) => ({
+                                id: account.id,
+                                type: account.type,
+                                accountNumber: account.accountNumber,
+                                balance: account.balance,
+                            }))}
                         />
                     </div>
                 </section>
 
                 {/* Transactions */}
-
                 <section className="mt-5 overflow-hidden rounded-[24px] bg-white">
                     <div className="flex items-center justify-between gap-4 border-b border-[#e5ebed] px-6 py-5">
                         <div>
@@ -405,56 +310,44 @@ export default async function AdminUserPage({
                         </div>
                     ) : (
                         <div>
-                            {user.transactions.map(
-                                (transaction) => (
+                            {user.transactions.map((transaction) => (
+                                <div
+                                    key={transaction.id}
+                                    className="flex flex-col gap-3 border-b border-[#edf1f2] px-6 py-5 last:border-b-0 sm:flex-row sm:items-center sm:justify-between"
+                                >
                                     <Link
-                                        key={transaction.id}
                                         href={`/admin/transactions/${transaction.id}`}
-                                        className="flex items-center justify-between gap-5 border-b border-[#edf1f2] px-6 py-5 transition hover:bg-[#f7fafb] last:border-b-0"
+                                        className="flex min-w-0 flex-1 items-center justify-between gap-5 rounded-lg transition hover:bg-[#f7fafb]"
                                     >
                                         <div className="min-w-0">
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <p className="truncate font-bold text-[#173743]">
-                                                    {
-                                                        transaction.title
-                                                    }
+                                                    {transaction.title}
                                                 </p>
 
                                                 <TransactionStatusBadge
-                                                    status={
-                                                        transaction.status
-                                                    }
+                                                    status={transaction.status}
                                                 />
                                             </div>
 
                                             <p className="mt-1 text-sm text-[#718087]">
-                                                {
-                                                    transaction.reference
-                                                }
+                                                {transaction.reference}
                                             </p>
 
                                             <p className="mt-1 text-sm text-[#718087]">
-                                                {formatDate(
-                                                    transaction.transactionDate
-                                                )}
+                                                {formatDate(transaction.transactionDate)}
                                             </p>
                                         </div>
 
                                         <div className="flex shrink-0 items-center gap-4">
                                             <p
-                                                className={`font-bold ${transaction.type ===
-                                                    "CREDIT"
-                                                    ? "text-[#159873]"
-                                                    : "text-[#173743]"
+                                                className={`font-bold ${transaction.type === "CREDIT"
+                                                        ? "text-[#159873]"
+                                                        : "text-[#173743]"
                                                     }`}
                                             >
-                                                {transaction.type ===
-                                                    "CREDIT"
-                                                    ? "+"
-                                                    : "-"}
-                                                {formatCurrency(
-                                                    transaction.amount
-                                                )}
+                                                {transaction.type === "CREDIT" ? "+" : "-"}
+                                                {formatCurrency(transaction.amount)}
                                             </p>
 
                                             <ChevronRight
@@ -463,12 +356,20 @@ export default async function AdminUserPage({
                                             />
                                         </div>
                                     </Link>
-                                )
-                            )}
+
+                                    {admin.role === "SUPER_ADMIN" && (
+                                        <div className="shrink-0">
+                                            <DeleteAdminTransactionControl
+                                                transactionId={transaction.id}
+                                                transactionTitle={transaction.title}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
                         </div>
                     )}
                 </section>
-
 
                 {admin.role === "SUPER_ADMIN" && (
                     <div className="mt-5">
@@ -519,9 +420,7 @@ function TransactionStatusBadge({
                     : "bg-slate-100 text-slate-700";
 
     return (
-        <span
-            className={`rounded-full px-2.5 py-1 text-xs font-bold ${styles}`}
-        >
+        <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${styles}`}>
             {status}
         </span>
     );
