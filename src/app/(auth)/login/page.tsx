@@ -223,7 +223,7 @@ export default function LoginPage() {
             width={210}
             height={105}
             priority
-            className="h-auto w-[140px] object-contain sm:w-[165px]"
+            className="h-auto w-[120px] object-contain sm:w-[125px]"
           />
 
           <div className="relative">
