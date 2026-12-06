@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Eye, EyeOff, LockKeyhole, UserRound } from "lucide-react";
@@ -17,7 +18,6 @@ interface LoginFormProps {
 
 export function LoginForm({ language = "en" }: LoginFormProps) {
   const { showLoader, hideLoader, navigateWithLoader } = useAppLoader();
-
   const t = loginTranslations[language];
 
   const [email, setEmail] = useState("");
@@ -37,10 +37,7 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
     showLoader();
 
     try {
-      const result = await loginAction({
-        email,
-        password,
-      });
+      const result = await loginAction({ email, password });
 
       if (!result.success) {
         setError(result.error ?? t.error);
@@ -49,7 +46,6 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
         return;
       }
 
-      // Keep the overlay visible until navigation finishes.
       navigateWithLoader(result.redirectTo ?? "/");
     } catch (error) {
       console.error("Login error:", error);
@@ -60,13 +56,20 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="email" className="mb-2 block text-[15px] font-bold text-[#17242b]">
+        <label
+          htmlFor="email"
+          className="mb-1.5 block text-sm font-semibold text-[#263943]"
+        >
           {t.email}
         </label>
+
         <div className="relative">
-          <UserRound size={22} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#28363e]" />
+          <UserRound
+            size={19}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#82939b]"
+          />
           <input
             id="email"
             name="email"
@@ -77,15 +80,17 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
             required
             disabled={loading}
             placeholder={t.emailPlaceholder}
-            className="h-[60px] w-full rounded-[12px] border border-[#cbd3d7] bg-white pl-13 pr-4 text-[15px] outline-none transition placeholder:text-[#a2acb0] focus:border-[#00799a] focus:ring-2 focus:ring-[#00799a]/10 disabled:opacity-60"
-            style={{ paddingLeft: "52px" }}
+            className="h-[49px] w-full rounded-xl border border-[#dce5e8] bg-[#fbfcfd] pl-11 pr-4 text-sm text-[#173743] outline-none transition placeholder:text-[#a1adb2] focus:border-[#00799a] focus:bg-white focus:ring-4 focus:ring-[#00799a]/[0.08] disabled:opacity-60"
           />
         </div>
       </div>
 
       <div>
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <label htmlFor="password" className="text-[15px] font-bold text-[#17242b]">
+        <div className="mb-1.5 flex items-center justify-between gap-3">
+          <label
+            htmlFor="password"
+            className="text-sm font-semibold text-[#263943]"
+          >
             {t.password}
           </label>
 
@@ -95,15 +100,17 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
               event.preventDefault();
               navigateWithLoader("/forgot-password");
             }}
-            className="text-xs font-semibold text-[#00799a] hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00799a]"
+            className="text-xs font-semibold text-[#00799a] hover:text-[#005e78] hover:underline"
           >
             {t.forgotPassword}
           </Link>
-
         </div>
 
         <div className="relative">
-          <LockKeyhole size={22} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#28363e]" />
+          <LockKeyhole
+            size={19}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#82939b]"
+          />
           <input
             id="password"
             name="password"
@@ -114,8 +121,7 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
             required
             disabled={loading}
             placeholder={t.passwordPlaceholder}
-            className="h-[60px] w-full rounded-[12px] border border-[#cbd3d7] bg-white pr-14 text-[15px] outline-none transition placeholder:text-[#a2acb0] focus:border-[#00799a] focus:ring-2 focus:ring-[#00799a]/10 disabled:opacity-60"
-            style={{ paddingLeft: "52px" }}
+            className="h-[49px] w-full rounded-xl border border-[#dce5e8] bg-[#fbfcfd] pl-11 pr-12 text-sm text-[#173743] outline-none transition placeholder:text-[#a1adb2] focus:border-[#00799a] focus:bg-white focus:ring-4 focus:ring-[#00799a]/[0.08] disabled:opacity-60"
           />
 
           <button
@@ -123,28 +129,31 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
             onClick={() => setShowPassword((current) => !current)}
             disabled={loading}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-[#273740] hover:bg-[#f0f5f7]"
+            className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#82939b] transition hover:bg-[#edf3f5] hover:text-[#173743]"
           >
-            {showPassword ? <EyeOff size={22} /> : <Eye size={22} />}
+            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-center gap-3">
+      <label className="flex cursor-pointer items-center gap-2.5 pt-0.5">
         <input
           type="checkbox"
           checked={rememberMe}
           onChange={(event) => setRememberMe(event.target.checked)}
           disabled={loading}
-          className="h-5 w-5 accent-[#00799a]"
+          className="h-4 w-4 rounded accent-[#00799a]"
         />
-        <span className="text-[15px] font-medium text-[#263a44]">
+        <span className="text-xs font-medium text-[#60727a]">
           {t.rememberMe}
         </span>
       </label>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div
+          role="alert"
+          className="rounded-xl border border-red-100 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        >
           {error}
         </div>
       )}
@@ -152,14 +161,17 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
       <button
         type="submit"
         disabled={loading}
-        className="flex h-[60px] w-full items-center justify-center rounded-[12px] bg-[#0079a7] text-[17px] font-bold text-white transition hover:bg-[#00648b] disabled:opacity-60"
+        className="flex h-[49px] w-full items-center justify-center rounded-xl bg-[#006f8d] text-sm font-bold text-white shadow-[0_5px_14px_rgba(0,111,141,0.16)] transition hover:bg-[#005c75] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? t.signingIn : t.signIn}
       </button>
 
-      <p className="text-center text-sm text-[#66777e]">
+      <p className="pt-0.5 text-center text-xs text-[#718087]">
         {t.noAccount}{" "}
-        <Link href="/register" className="font-bold text-[#00799a] hover:underline">
+        <Link
+          href="/register"
+          className="font-bold text-[#00799a] hover:underline"
+        >
           {t.createAccount}
         </Link>
       </p>

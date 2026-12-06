@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -20,7 +21,6 @@ import {
   type Language,
 } from "@/contexts/language-context";
 
-// Keep this export for the existing LoginForm component.
 export type LoginLanguage = Language;
 
 export const loginTranslations = {
@@ -196,10 +196,8 @@ export const loginTranslations = {
 };
 
 export default function LoginPage() {
-  // Shared language preference for the entire application.
   const { language, setLanguage, isLanguageReady } = useLanguage();
 
-  // These states are only for the login page UI.
   const [languageOpen, setLanguageOpen] = useState(false);
   const [storeDialogOpen, setStoreDialogOpen] = useState(false);
   const [passkeyDialogOpen, setPasskeyDialogOpen] = useState(false);
@@ -216,21 +214,17 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f9fa] text-[#173743]">
-      <header className="border-b border-[#e5eaed] bg-white">
-        <div className="mx-auto flex h-[78px] max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-8">
-
-
-          <div className="flex min-w-0 items-center">
-            <Image
-              src="/northstar-logo.png"
-              alt="NorthstarBank — Your Trust. Our Priority."
-              width={210}
-              height={105}
-              priority
-              className="h-auto w-[145px] object-contain sm:w-[185px]"
-            />
-          </div>
+    <main className="min-h-screen bg-[#f3f7f8] text-[#173743]">
+      <header className="relative z-20 border-b border-[#e6edef] bg-white">
+        <div className="mx-auto flex h-[66px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
+          <Image
+            src="/northstar-logo.png"
+            alt="NorthstarBank — Your Trust. Our Priority."
+            width={210}
+            height={105}
+            priority
+            className="h-auto w-[140px] object-contain sm:w-[165px]"
+          />
 
           <div className="relative">
             <button
@@ -239,11 +233,11 @@ export default function LoginPage() {
               aria-expanded={languageOpen}
               aria-label="Select language"
               disabled={!isLanguageReady}
-              className="flex items-center gap-2 rounded-xl border border-[#e2e8eb] px-3 py-2.5 text-sm font-semibold text-[#173743] hover:bg-[#f4f8fa] disabled:opacity-60"
+              className="flex items-center gap-2 rounded-lg border border-[#e2e9ec] px-3 py-2 text-sm font-semibold text-[#29434d] transition hover:bg-[#f5f9fa] disabled:opacity-60"
             >
-              <span className="text-xl">{selectedLanguage.flag}</span>
+              <span className="text-lg">{selectedLanguage.flag}</span>
               <span>{selectedLanguage.name}</span>
-              <ChevronDown size={16} />
+              <ChevronDown size={15} />
             </button>
 
             {languageOpen && (
@@ -262,7 +256,6 @@ export default function LoginPage() {
                       <span className="text-lg">{item.flag}</span>
                       {item.name}
                     </span>
-
                     {language === item.code && <Check size={16} />}
                   </button>
                 ))}
@@ -272,113 +265,193 @@ export default function LoginPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1180px] px-4 pb-12 pt-10 sm:px-8 sm:pt-16">
-        <section className="mx-auto w-full max-w-[540px] rounded-[22px] border border-[#e1e6e9] bg-white px-5 py-8 shadow-[0_12px_35px_rgba(0,42,58,0.04)] sm:px-10 sm:py-10">
-
-          <div className="mb-9 text-center">
-            <div className="mx-auto flex max-w-[320px] items-center justify-center">
-              <Image
-                src="/northstar-logo.png"
-                alt="NorthstarBank — Your Trust. Our Priority."
-                width={600}
-                height={300}
-                priority
-                className="h-auto w-full object-contain"
-              />
+      <div className="mx-auto grid min-h-[calc(100vh-126px)] max-w-[1200px] items-center gap-8 px-5 py-7 sm:px-8 lg:grid-cols-[1fr_440px] lg:gap-16 lg:py-8">
+        {/* Left introduction panel */}
+        <section className="hidden lg:block">
+          <div className="max-w-[570px]">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#dce9ec] bg-white px-3.5 py-2 text-xs font-semibold text-[#47717e]">
+              <ShieldCheck size={15} className="text-[#00799a]" />
+              {t.secureBanking}
             </div>
 
-            <h1 className="mt-5 text-[29px] font-semibold text-[#151d21]">
-              {t.signIn}
+            <h1 className="max-w-[550px] text-[42px] font-semibold leading-[1.15] tracking-[-1.8px] text-[#173743] xl:text-[48px]">
+              Banking made
+              <span className="block text-[#00799a]">simple and secure.</span>
             </h1>
+
+            <p className="mt-5 max-w-[440px] text-[15px] leading-7 text-[#6b7e85]">
+              A clearer way to manage your money. Access your accounts and
+              banking services securely, wherever life takes you.
+            </p>
+
+            <div className="mt-9 flex items-center gap-4 rounded-2xl border border-[#e2eaed] bg-white p-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eaf5f7] text-[#00799a]">
+                <LockKeyhole size={21} />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-[#24414b]">
+                  Your security comes first
+                </p>
+                <p className="mt-1 text-xs leading-5 text-[#788990]">
+                  Secure access to your banking from any device.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#eaf5f7] text-[#00799a]">
+                <Smartphone size={19} />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#29434d]">
+                  {t.downloadTitle}
+                </p>
+                <p className="text-xs text-[#7b8b91]">
+                  {t.downloadDescription}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex items-center gap-3 pl-[52px]">
+              <button
+                type="button"
+                onClick={() => setStoreDialogOpen(true)}
+                aria-label="App Store availability"
+                className="transition hover:opacity-80"
+              >
+                <Image
+                  src="/images/app-store-badge.png"
+                  alt="Download on the App Store"
+                  width={125}
+                  height={40}
+                  className="h-10 w-auto object-contain"
+                />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStoreDialogOpen(true)}
+                aria-label="Google Play availability"
+                className="transition hover:opacity-80"
+              >
+                <Image
+                  src="/images/google-play-badge.png"
+                  alt="Get it on Google Play"
+                  width={125}
+                  height={40}
+                  className="h-10 w-auto object-contain"
+                />
+              </button>
+            </div>
           </div>
+        </section>
 
-          <LoginForm language={language} />
-
-          <div className="mt-9 rounded-[16px] border border-[#e0e6e9] p-5 sm:p-6">
-            <h2 className="text-center text-[17px] font-bold text-[#172c36]">
-              {t.passkeyTitle}
-            </h2>
-
-            <div className="mt-5 flex items-center gap-4">
-              <div className="flex shrink-0 items-center gap-2 text-[#00799a]">
-                <Smartphone size={30} strokeWidth={1.7} />
-                <Fingerprint size={35} strokeWidth={1.7} />
+        {/* Login panel */}
+        <section className="mx-auto w-full max-w-[440px]">
+          <div className="rounded-[22px] border border-[#e2e9ec] bg-white p-5 shadow-[0_16px_50px_rgba(20,57,69,0.07)] sm:p-8">
+            <div className="mb-6 text-center lg:text-left">
+              <div className="mb-4 flex justify-center lg:hidden">
+                <Image
+                  src="/northstar-logo.png"
+                  alt="NorthstarBank"
+                  width={190}
+                  height={95}
+                  className="h-auto w-[150px] object-contain"
+                />
               </div>
 
-              <p className="text-sm leading-6 text-[#586b73]">
-                {t.passkeyDescription}
+              <p className="mb-2 text-xs font-bold uppercase tracking-[1.8px] text-[#0080a0]">
+                Welcome back
               </p>
+
+              <h2 className="text-[27px] font-semibold tracking-[-0.8px] text-[#173743]">
+                {t.signIn}
+              </h2>
+
+              <p className="mt-1.5 text-sm text-[#849198]">
+                Sign in to access your online banking.
+              </p>
+            </div>
+
+            <LoginForm language={language} />
+
+            <div className="my-5 h-px bg-[#edf1f2]" />
+
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eaf5f7] text-[#00799a]">
+                <Fingerprint size={22} />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold text-[#29434d]">
+                  {t.passkeyTitle}
+                </p>
+                <p className="mt-0.5 text-xs leading-5 text-[#839198]">
+                  {t.passkeyDescription}
+                </p>
+              </div>
             </div>
 
             <button
               type="button"
               onClick={() => setPasskeyDialogOpen(true)}
-              className="mt-5 font-bold text-[#00799a] hover:underline"
+              className="mt-3 text-xs font-bold text-[#00799a] hover:underline"
             >
               {t.createPasskey}
             </button>
-          </div>
-        </section>
 
-        <section className="mx-auto mt-12 max-w-[540px] text-center">
-          <h2 className="text-[23px] font-bold text-[#173743]">
-            {t.downloadTitle}
-          </h2>
+            {/* Mobile app download links */}
+            <div className="mt-5 border-t border-[#edf1f2] pt-4 lg:hidden">
+              <p className="mb-3 text-center text-xs font-semibold text-[#687b83]">
+                {t.downloadTitle}
+              </p>
 
-          <p className="mx-auto mt-2 max-w-[390px] text-sm leading-6 text-[#66777e]">
-            {t.downloadDescription}
-          </p>
+              <div className="flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setStoreDialogOpen(true)}
+                  aria-label="App Store availability"
+                  className="transition hover:opacity-80"
+                >
+                  <Image
+                    src="/images/app-store-badge.png"
+                    alt="Download on the App Store"
+                    width={120}
+                    height={39}
+                    className="h-[36px] w-auto object-contain"
+                  />
+                </button>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            {/* Apple App Store */}
-            <button
-              type="button"
-              onClick={() => setStoreDialogOpen(true)}
-              aria-label="App Store availability"
-              className="flex h-[54px] w-[170px] shrink-0 items-center justify-center overflow-hidden rounded-lg transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00799a]"
-            >
-              <Image
-                src="/images/app-store-badge.png"
-                alt="Download on the App Store"
-                width={170}
-                height={54}
-                className="h-full w-full object-contain"
-              />
-            </button>
-
-            {/* Google Play */}
-            <button
-              type="button"
-              onClick={() => setStoreDialogOpen(true)}
-              aria-label="Google Play availability"
-              className="flex h-[54px] w-[170px] shrink-0 items-center justify-center overflow-hidden rounded-lg transition hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00799a]"
-            >
-              <Image
-                src="/images/google-play-badge.png"
-                alt="Get it on Google Play"
-                width={170}
-                height={54}
-                className="h-full w-full object-contain"
-              />
-            </button>
+                <button
+                  type="button"
+                  onClick={() => setStoreDialogOpen(true)}
+                  aria-label="Google Play availability"
+                  className="transition hover:opacity-80"
+                >
+                  <Image
+                    src="/images/google-play-badge.png"
+                    alt="Get it on Google Play"
+                    width={120}
+                    height={39}
+                    className="h-[36px] w-auto object-contain"
+                  />
+                </button>
+              </div>
+            </div>
           </div>
 
-
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-[#829198]">
+            <ShieldCheck size={15} className="text-[#00799a]" />
+            {t.secureBanking}
+          </div>
         </section>
       </div>
 
-      <footer className="border-t border-[#e1e8eb] bg-white px-4 py-7">
-        <div className="mx-auto flex max-w-[1180px] flex-col items-center justify-between gap-4 text-center text-xs text-[#718087] sm:flex-row sm:px-4">
-          <span>
-            © {new Date().getFullYear()} Northstar Banking
-          </span>
+      <footer className="border-t border-[#e3eaed] bg-white px-5 py-4">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 text-center text-xs text-[#87949a] sm:flex-row">
+          <span>© {new Date().getFullYear()} Northstar Banking</span>
 
-          <div className="flex items-center gap-2">
-            <ShieldCheck size={16} className="text-[#006b7d]" />
-            {t.secureBanking}
-          </div>
-
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <span>{t.privacy}</span>
             <span>{t.terms}</span>
             <span>{t.support}</span>
@@ -392,7 +465,7 @@ export default function LoginPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="login-dialog-title"
-            className="relative w-full max-w-[420px] rounded-[24px] bg-white p-7 text-center shadow-2xl"
+            className="relative w-full max-w-[420px] rounded-[22px] bg-white p-7 text-center shadow-2xl"
           >
             <button
               type="button"
@@ -403,24 +476,22 @@ export default function LoginPage() {
               <X size={20} />
             </button>
 
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#e9f3f6] text-[#006b7d]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#e9f3f6] text-[#006b7d]">
               {storeDialogOpen ? (
-                <Globe2 size={30} />
+                <Globe2 size={27} />
               ) : (
-                <LockKeyhole size={30} />
+                <LockKeyhole size={27} />
               )}
             </div>
 
             <h2
               id="login-dialog-title"
-              className="mt-5 text-xl font-bold text-[#173743]"
+              className="mt-4 text-xl font-bold text-[#173743]"
             >
-              {storeDialogOpen
-                ? t.unavailableTitle
-                : t.passkeyTitle}
+              {storeDialogOpen ? t.unavailableTitle : t.passkeyTitle}
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-[#66777e]">
+            <p className="mt-2 text-sm leading-6 text-[#66777e]">
               {storeDialogOpen
                 ? t.unavailableDescription
                 : t.comingSoon}
@@ -429,7 +500,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={closeDialog}
-              className="mt-7 h-12 w-full rounded-xl bg-[#003b4d] font-bold text-white hover:bg-[#002c3a]"
+              className="mt-6 h-11 w-full rounded-xl bg-[#003b4d] text-sm font-bold text-white transition hover:bg-[#002c3a]"
             >
               {t.gotIt}
             </button>
