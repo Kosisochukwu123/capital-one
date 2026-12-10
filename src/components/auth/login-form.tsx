@@ -12,6 +12,9 @@ import {
   type LoginLanguage,
 } from "@/app/(auth)/login/page";
 
+const BANK_MAINTENANCE_MODE =
+  process.env.NEXT_PUBLIC_BANK_MAINTENANCE_MODE === "true";
+
 interface LoginFormProps {
   language?: LoginLanguage;
 }
@@ -19,6 +22,45 @@ interface LoginFormProps {
 export function LoginForm({ language = "en" }: LoginFormProps) {
   const { showLoader, hideLoader, navigateWithLoader } = useAppLoader();
   const t = loginTranslations[language];
+
+  if (BANK_MAINTENANCE_MODE) {
+  return (
+    <div className="space-y-6 text-center">
+      <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#eaf3f7] text-[#006f8d]">
+        <LockKeyhole size={34} />
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00799a]">
+          Scheduled maintenance
+        </p>
+
+        <h2 className="text-2xl font-bold tracking-tight text-[#173743]">
+          Banking services temporarily unavailable
+        </h2>
+
+        <p className="mx-auto max-w-sm text-sm leading-6 text-[#718087]">
+          We are currently performing essential maintenance to
+          improve your banking experience. Online banking and
+          account access will be temporarily unavailable.
+        </p>
+      </div>
+
+      <div className="rounded-xl border border-[#dce8ec] bg-[#f7fafb] px-4 py-3">
+        <p className="text-sm font-semibold text-[#294247]">
+          We’ll be back shortly.
+        </p>
+        <p className="mt-1 text-xs text-[#718087]">
+          Thank you for your patience and understanding.
+        </p>
+      </div>
+
+      <p className="text-xs text-[#82939b]">
+        Your funds and account information remain secure.
+      </p>
+    </div>
+  );
+}
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,7 +98,7 @@ export function LoginForm({ language = "en" }: LoginFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form method="POST" onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label
           htmlFor="email"

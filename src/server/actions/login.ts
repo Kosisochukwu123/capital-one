@@ -1,12 +1,20 @@
 "use server";
 
-import bcrypt from "bcryptjs";
+import { AuthError } from "next-auth";
 
 import { signIn } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { loginSchema } from "@/lib/validations/auth";
 
 export async function loginAction(values: { email: string; password: string }) {
+  // TEMPORARY BANK MAINTENANCE MODE
+  if (process.env.NEXT_PUBLIC_BANK_MAINTENANCE_MODE === "true") {
+    return {
+      success: false,
+      error:
+        "Online banking is temporarily unavailable due to scheduled maintenance. Please try again later.",
+    };
+  }
   const parsed = loginSchema.safeParse(values);
 
   if (!parsed.success) {
@@ -26,11 +34,8 @@ export async function loginAction(values: { email: string; password: string }) {
     });
 
     const user = await db.user.findUnique({
-      where: {
-        email,
-      },
+      where: { email },
       select: {
-        id: true,
         role: true,
         requiresPinSetup: true,
       },
@@ -56,64 +61,18 @@ export async function loginAction(values: { email: string; password: string }) {
       redirectTo,
     };
   } catch (error) {
+    if (error instanceof AuthError) {
+      return {
+        success: false,
+        error: "Incorrect email address or password.",
+      };
+    }
+
     console.error("Login error:", error);
-
-    const user = await db.user.findUnique({
-      where: {
-        email,
-      },
-      select: {
-        passwordHash: true,
-        status: true,
-      },
-    });
-
-    if (!user) {
-      return {
-        success: false,
-        error: "Incorrect email address or password.",
-      };
-    }
-
-    const passwordMatches = await bcrypt.compare(
-      parsed.data.password,
-      user.passwordHash,
-    );
-
-    if (!passwordMatches) {
-      return {
-        success: false,
-        error: "Incorrect email address or password.",
-      };
-    }
-
-    if (user.status === "SUSPENDED") {
-      return {
-        success: false,
-        error:
-          "Your account has been suspended. Please contact support for assistance.",
-      };
-    }
-
-    if (user.status === "PENDING") {
-      return {
-        success: false,
-        error:
-          "Your account is awaiting activation. Please contact support if you need assistance.",
-      };
-    }
-
-    if (user.status === "CLOSED") {
-      return {
-        success: false,
-        error:
-          "This account is no longer active. Please contact support for assistance.",
-      };
-    }
 
     return {
       success: false,
-      error: "Incorrect email address or password.",
+      error: "Unable to sign in right now. Please try again.",
     };
   }
 }
