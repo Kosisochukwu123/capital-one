@@ -13,6 +13,13 @@ import { useLanguage, type Language } from "@/contexts/language-context";
 import { translations } from "@/lib/i18n/translations";
 import { formatCurrency } from "@/lib/utils";
 
+import {
+  ChristmasLights,
+  ChristmasPopup,
+  SantaHat,
+  isChristmas,
+} from "./christmas-decor";
+
 type DashboardAccount = {
   id: string;
   type: "CHECKING" | "SAVINGS";
@@ -114,94 +121,106 @@ export function AccountSummary({
   const initials =
     `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
 
-
-
   return (
-    <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#005f78] via-[#004b61] to-[#003545] text-white shadow-sm">
-      <div className="pointer-events-none absolute -right-20 -top-32 h-[330px] w-[330px] rounded-full bg-white/[0.05]" />
-      <div className="pointer-events-none absolute -right-24 top-10 h-[280px] w-[420px] rotate-[-18deg] rounded-[50%] border-[48px] border-white/[0.04]" />
-      <div className="pointer-events-none absolute -bottom-32 -left-20 h-[300px] w-[300px] rounded-full border-[45px] border-white/[0.04]" />
+    <>
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#005f78] via-[#004b61] to-[#003545] text-white shadow-sm">
+        <ChristmasLights />
 
-      <div className="relative px-4 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-7">
-        {/* Customer */}
-        <div className="flex items-center gap-3">
-          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-white/70 bg-white/15 shadow-sm sm:h-12 sm:w-12">
-            {avatarUrl ? (
-              <img
-                src={avatarUrl}
-                alt={`${firstName} ${lastName}`}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-sm font-bold text-white">
-                {initials || "CU"}
+        <div className="pointer-events-none absolute -right-20 -top-32 h-[330px] w-[330px] rounded-full bg-white/[0.05]" />
+        <div className="pointer-events-none absolute -right-24 top-10 h-[280px] w-[420px] rotate-[-18deg] rounded-[50%] border-[48px] border-white/[0.04]" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-[300px] w-[300px] rounded-full border-[45px] border-white/[0.04]" />
+
+        <div
+          className={`relative px-4 pb-5 sm:px-7 sm:pb-7 ${
+            isChristmas() ? "pt-11 sm:pt-12" : "pt-5 sm:pt-7"
+          }`}
+        >
+          {/* Customer */}
+          <div className="flex items-center gap-3">
+            <div className="relative shrink-0">
+              <SantaHat />
+
+              <div className="h-11 w-11 overflow-hidden rounded-full border-2 border-white/70 bg-white/15 shadow-sm sm:h-12 sm:w-12">
+                {avatarUrl ? (
+                  <img
+                    src={avatarUrl}
+                    alt={`${firstName} ${lastName}`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-sm font-bold text-white">
+                    {initials || "CU"}
+                  </div>
+                )}
               </div>
-            )}
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-xs text-white/65 sm:text-sm">
+                {st.hello}
+              </p>
+
+              <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
+                {firstName}!
+              </h1>
+            </div>
           </div>
 
-          <div className="min-w-0">
-            <p className="text-xs text-white/65 sm:text-sm">
-              {st.hello}
+          {/* Main balance */}
+          <div className="mt-5 sm:mt-7">
+            <p className="text-xs font-medium text-white/60 sm:text-sm">
+              {t.dashboard.totalBalance}
             </p>
 
-            <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
-              {firstName}!
-            </h1>
+            <h2 className="mt-1 text-[32px] font-bold leading-none tracking-[-0.04em] sm:text-[42px]">
+              {formatCurrency(totalBalance)}
+            </h2>
           </div>
+
+          {/* Accounts heading */}
+          <div className="mt-5 flex items-center justify-between gap-4 sm:mt-6">
+            <div>
+              <p className="text-base font-bold sm:text-lg">
+                {st.yourAccounts}
+              </p>
+
+              <p className="mt-0.5 text-[11px] text-white/50 sm:text-xs">
+                {accounts.length}{" "}
+                {accounts.length === 1
+                  ? st.activeAccount
+                  : st.activeAccounts}
+              </p>
+            </div>
+          </div>
+
+          {/* Accounts */}
+          {accounts.length > 0 ? (
+            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
+              {accounts.map((account) => (
+                <AccountCard
+                  key={account.id}
+                  account={account}
+                  language={language}
+                  onOpen={() =>
+                    navigateWithLoader(`/accounts/${account.id}`)
+                  }
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-4 rounded-[18px] border border-white/15 bg-white/10 px-5 py-7 text-center backdrop-blur-sm">
+              <p className="font-bold">{st.noAccounts}</p>
+
+              <p className="mt-2 text-sm text-white/60">
+                {st.noAccountsDescription}
+              </p>
+            </div>
+          )}
         </div>
+      </section>
 
-        {/* Main balance */}
-        <div className="mt-5 sm:mt-7">
-          <p className="text-xs font-medium text-white/60 sm:text-sm">
-            {t.dashboard.totalBalance}
-          </p>
-
-          <h2 className="mt-1 text-[32px] font-bold leading-none tracking-[-0.04em] sm:text-[42px]">
-            {formatCurrency(totalBalance)}
-          </h2>
-        </div>
-
-        {/* Accounts heading */}
-        <div className="mt-5 flex items-center justify-between gap-4 sm:mt-6">
-          <div>
-            <p className="text-base font-bold sm:text-lg">
-              {st.yourAccounts}
-            </p>
-
-            <p className="mt-0.5 text-[11px] text-white/50 sm:text-xs">
-              {accounts.length}{" "}
-              {accounts.length === 1
-                ? st.activeAccount
-                : st.activeAccounts}
-            </p>
-          </div>
-        </div>
-
-        {/* Accounts */}
-        {accounts.length > 0 ? (
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
-            {accounts.map((account) => (
-              <AccountCard
-                key={account.id}
-                account={account}
-                language={language}
-                onOpen={() =>
-                  navigateWithLoader(`/accounts/${account.id}`)
-                }
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4 rounded-[18px] border border-white/15 bg-white/10 px-5 py-7 text-center backdrop-blur-sm">
-            <p className="font-bold">{st.noAccounts}</p>
-
-            <p className="mt-2 text-sm text-white/60">
-              {st.noAccountsDescription}
-            </p>
-          </div>
-        )}
-      </div>
-    </section>
+      <ChristmasPopup language={language} />
+    </>
   );
 }
 

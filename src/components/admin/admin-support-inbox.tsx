@@ -378,8 +378,8 @@ export function AdminSupportInbox({
               type="button"
               onClick={() => setFilter(value)}
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${filter === value
-                  ? "bg-[#dff2ef] text-[#087e8b]"
-                  : "bg-[#f4f6f6] text-[#849294] hover:bg-[#edf2f2]"
+                ? "bg-[#dff2ef] text-[#087e8b]"
+                : "bg-[#f4f6f6] text-[#849294] hover:bg-[#edf2f2]"
                 }`}
             >
               {label}
@@ -426,13 +426,14 @@ export function AdminSupportInbox({
                     handleSelect(conversation.id)
                   }
                   className={`flex w-full items-center gap-3 border-b border-[#f0f2f2] px-4 py-4 text-left transition ${active
-                      ? "bg-[#eef7f6]"
-                      : "bg-white hover:bg-[#f8faf9]"
+                    ? "bg-[#eef7f6]"
+                    : "bg-white hover:bg-[#f8faf9]"
                     }`}
                 >
                   {/* Avatar */}
 
                   <div className="relative shrink-0">
+                
                     <div className="flex h-[49px] w-[49px] items-center justify-center rounded-full bg-[#e2f0ed] text-sm font-bold text-[#087e8b]">
                       {getInitials(
                         conversation.user.fullName
@@ -449,16 +450,16 @@ export function AdminSupportInbox({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <p className={`truncate text-sm ${unread
-                          ? "font-bold text-[#243b3f]"
-                          : "font-semibold text-[#455b5e]"
+                        ? "font-bold text-[#243b3f]"
+                        : "font-semibold text-[#455b5e]"
                         }`}>
                         {conversation.user.fullName}
                       </p>
 
                       {lastMessage && (
                         <span className={`shrink-0 text-[10px] ${unread
-                            ? "font-bold text-[#087e8b]"
-                            : "text-[#a1adae]"
+                          ? "font-bold text-[#087e8b]"
+                          : "text-[#a1adae]"
                           }`}>
                           {formatConversationDate(
                             lastMessage.createdAt
@@ -546,8 +547,8 @@ export function AdminSupportInbox({
 
               <div className="flex shrink-0 items-center gap-2">
                 <span className={`hidden rounded-full px-3 py-1.5 text-[10px] font-bold sm:inline-flex ${selected.status === "OPEN"
-                    ? "bg-[#e7f6ef] text-[#21875e]"
-                    : "bg-[#f0f2f2] text-[#778889]"
+                  ? "bg-[#e7f6ef] text-[#21875e]"
+                  : "bg-[#f0f2f2] text-[#778889]"
                   }`}>
                   {selected.status}
                 </span>
@@ -617,13 +618,13 @@ export function AdminSupportInbox({
                       <div
                         key={item.id}
                         className={`flex ${isAdmin
-                            ? "justify-end"
-                            : "justify-start"
+                          ? "justify-end"
+                          : "justify-start"
                           }`}
                       >
                         <div className={`max-w-[88%] sm:max-w-[75%] ${isAdmin
-                            ? "rounded-xl rounded-tr-[3px] bg-[#d9f5d4]"
-                            : "rounded-xl rounded-tl-[3px] bg-white"
+                          ? "rounded-xl rounded-tr-[3px] bg-[#d9f5d4]"
+                          : "rounded-xl rounded-tl-[3px] bg-white"
                           } overflow-hidden shadow-[0_1px_1px_rgba(0,0,0,0.08)]`}>
                           {item.imageUrl && (
                             <a
